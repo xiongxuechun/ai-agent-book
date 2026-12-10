@@ -1,0 +1,16 @@
+# macOS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Raw source e-books, PDFs & generated EPUBs (keep local only)
+*.epub
+*.pdf
+
+# Build workspace & intermediate artifacts (site/ is self-contained)
+/assets/
+/companion-code/
+/docs-md/
+/extracted/
+/scripts/
+/glossary-review.md
