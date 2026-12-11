@@ -288,7 +288,7 @@ Agent 是否具备多模态能力，主要取决于充当“大脑”的底层 L
 
 本书虽以“图解”为主线，但理论唯有落到代码才能真正吃透。后续各章在通过图解拆解 AI Agent 各大核心组件的同时，也会同步用代码将其逐一实现。
 
-具体而言，我们将循序渐进地构建一个 `TinyAgent`，把书中讲解的底层原理逐步转化为可运行的 Python 代码。读者可结合本书 [GitHub 仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)中的配套 Notebook 同步实操，仓库内除全书完整源码外，还收录了正文未展开的扩展内容。为便于在不同环境中运行，配套代码已打包发布至 [PyPI](https://pypi.org/project/illustrated-agents)，可通过 [pip](https://github.com/pypa/pip) 或 [uv](https://docs.astral.sh/uv) 直接安装。这套承载并调度 `TinyAgent` 行为逻辑的外围运行框架，在工程上通常称为 **Agent Harness**。实际开发中常见的 Harness 形态主要包括以下几类：
+具体而言，我们将循序渐进地构建一个 `TinyAgent`，把书中讲解的底层原理逐步转化为可运行的 Python 代码。读者可结合本书 [GitHub 仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)中的配套 Notebook 同步实操，仓库内除全书完整源码外，还收录了正文未展开的扩展内容。为便于在不同环境中运行，配套代码已打包发布至 [PyPI](https://pypi.org/project/illustrated-agents)，可通过 [pip](https://github.com/pypa/pip) 或 [uv](https://docs.astral.sh/uv) 直接安装。这套承载并调度 `TinyAgent` 行为逻辑的外围运行框架，在工程上通常称为 **Agent Harness**。实际开发中常见的 Harness 形态主要包括以下几类：
 
 - **终端型（Terminal-based）**：直接运行在命令行终端里的 Agent，例如 [Claude Code](https://oreil.ly/Ye1at)、[Gemini CLI](https://oreil.ly/wPk9Q)、[OpenAI Codex CLI](https://oreil.ly/LiBmc)、[OpenCode](https://oreil.ly/wOpw5) 等。
 - **代码库型（Code-based）**：供开发者通过编写代码来定制专属 Agent 的开发框架，例如 [LangGraph](https://oreil.ly/UzECb)、[Smolagents](https://oreil.ly/Y455Q)、[Pydantic AI](https://oreil.ly/OwHUp) 等。
@@ -373,7 +373,7 @@ agent.run("What is 2 + 2?")
 >  └── agent.py ← 新增（`TinyAgent` 骨架）
 > ```
 
-随着章节推进，`TinyAgent` 还会涉及一些细节改动（例如追踪 Agent 的内部状态）。配套的 [`illustrated-agents` 软件包](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)内置了辅助对比工具，便于直观查看各版本间的代码差异（diff）。第 2 章将首次演示这一工具，并正式为 Agent 接入最核心的组件——大脑。
+随着章节推进，`TinyAgent` 还会涉及一些细节改动（例如追踪 Agent 的内部状态）。配套的 [`illustrated-agents` 软件包](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)内置了辅助对比工具，便于直观查看各版本间的代码差异（diff）。第 2 章将首次演示这一工具，并正式为 Agent 接入最核心的组件——大脑。
 
 ## 小结
 
@@ -396,7 +396,7 @@ agent.run("What is 2 + 2?")
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch1.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch1.py)）
+#### `ch1.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch1.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch1.py)）
 
 ```python
 from illustrated_agents.utils import CodeAnnotator, ChapterOverview
@@ -458,7 +458,7 @@ agent_annotated = CodeAnnotator(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter01.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter01/chapter01.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter01/chapter01.ipynb)）
+#### `chapter01.ipynb`（[查看中文注释 Notebook](../code/chapter01/chapter01.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter01/chapter01.ipynb)）
 
 #### 第 1 章 · 初识 Agent
 
@@ -477,7 +477,7 @@ agent_annotated = CodeAnnotator(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 <hr style="height: 5px; border: none; border-radius: 5px; background: linear-gradient(to right, #000000, #7D7D7D);" />

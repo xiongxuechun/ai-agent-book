@@ -374,7 +374,7 @@ class TinyAgent:
 
 > **专栏：辅助函数**
 >
-> 随着后续章节推进，有时每次迭代只会向 `TinyAgent` 新增一行代码；待 `TinyAgent` 的代码规模扩大后，这类细微变更很难凭肉眼快速识别。为此，配套的 [illustrated-agents 代码包](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)提供了一组辅助函数，可直观对比同一个类（如 `TinyAgent`）在前后两个版本间的差异。这些函数均已内置在配套 GitHub 仓库的 Notebook 中，基本用法如下：
+> 随着后续章节推进，有时每次迭代只会向 `TinyAgent` 新增一行代码；待 `TinyAgent` 的代码规模扩大后，这类细微变更很难凭肉眼快速识别。为此，配套的 [illustrated-agents 代码包](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)提供了一组辅助函数，可直观对比同一个类（如 `TinyAgent`）在前后两个版本间的差异。这些函数均已内置在配套 GitHub 仓库的 Notebook 中，基本用法如下：
 >
 > ```python
 > from illustrated_agents.chapters.ch2 import tinyagents_diff
@@ -440,7 +440,7 @@ print(agent.trajectory.runs)
 
 > **[!NOTE] 注**
 >
-> 一旦包含几十个步骤、多次工具调用和长篇推理过程，原始轨迹数据很快就会变得冗长杂乱。为此，我们编写了一个轻量级可视化辅助工具 `TrajectoryViewer`，能够清晰直观地展示轨迹中的各个组件。该工具同样收录在配套 [GitHub 仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)的 Notebook 中，并在每章 Notebook 的末尾按如下方式调用：
+> 一旦包含几十个步骤、多次工具调用和长篇推理过程，原始轨迹数据很快就会变得冗长杂乱。为此，我们编写了一个轻量级可视化辅助工具 `TrajectoryViewer`，能够清晰直观地展示轨迹中的各个组件。该工具同样收录在配套 [GitHub 仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)的 Notebook 中，并在每章 Notebook 的末尾按如下方式调用：
 >
 > ```python
 > from illustrated_agents.utils import TrajectoryViewer
@@ -874,7 +874,7 @@ MoE 最核心的优势在于降低计算开销。虽然引入 MoE 并不会缩�
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch2.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch2.py)）
+#### `ch2.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch2.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch2.py)）
 
 ```python
 import json
@@ -1084,7 +1084,7 @@ tinyagents_diff = DiffViewer(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter02.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter02/chapter02.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter02/chapter02.ipynb)）
+#### `chapter02.ipynb`（[查看中文注释 Notebook](../code/chapter02/chapter02.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter02/chapter02.ipynb)）
 
 #### 第 2 章 · 大语言模型
 
@@ -1096,7 +1096,7 @@ tinyagents_diff = DiffViewer(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

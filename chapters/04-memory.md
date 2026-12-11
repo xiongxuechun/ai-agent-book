@@ -725,7 +725,7 @@ Agentic RAG 并不局限于单 Agent 架构。在多 Agent RAG 系统中，多�
 
 > **[!NOTE] 注**
 >
-> Agentic RAG 的完整代码实现收录于本书配套 [GitHub 代码仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents) 的 Notebook 中。由于当前的 `TinyAgent` 尚未实现自主执行循环，相关实战 Notebook 将安排在第 6 章之后；届时各核心模块将完成整合，使 Agent 具备一定程度的自主性。
+> Agentic RAG 的完整代码实现收录于本书配套 [GitHub 代码仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code) 的 Notebook 中。由于当前的 `TinyAgent` 尚未实现自主执行循环，相关实战 Notebook 将安排在第 6 章之后；届时各核心模块将完成整合，使 Agent 具备一定程度的自主性。
 >
 > 此外，如前文所述，Agentic RAG 高度依赖工具调用机制，这部分内容将在第 5 章深入展开。
 
@@ -979,7 +979,7 @@ A-MEM 将卡片盒笔记法的理念引入 Agentic 记忆体系，通过构建�
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch4.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch4.py)）
+#### `ch4.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch4.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch4.py)）
 
 ```python
 import json
@@ -1232,7 +1232,7 @@ tinyagents_diff = DiffViewer(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter04.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04.ipynb)）
+#### `chapter04.ipynb`（[查看中文注释 Notebook](../code/chapter04/chapter04.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter04/chapter04.ipynb)）
 
 #### 第 4 章：记忆与上下文工程
 
@@ -1244,7 +1244,7 @@ tinyagents_diff = DiffViewer(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
@@ -1482,7 +1482,7 @@ from illustrated_agents.chapters.ch4 import what_we_built; what_we_built
 
 下一章将进一步为 LLM 接入工具调用能力。尽管届时暂不涉及多步循环，但这是使 LLM 具备外部执行能力的关键第一步。
 
-#### `chapter04_long_term_memory.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04_long_term_memory.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04_long_term_memory.ipynb)）
+#### `chapter04_long_term_memory.ipynb`（[查看中文注释 Notebook](../code/chapter04/chapter04_long_term_memory.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter04/chapter04_long_term_memory.ipynb)）
 
 #### 第 4 章：记忆与上下文工程
 
@@ -1494,7 +1494,7 @@ from illustrated_agents.chapters.ch4 import what_we_built; what_we_built
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
@@ -1704,7 +1704,7 @@ from illustrated_agents.chapters.ch4 import what_we_built_lt; what_we_built_lt
 
 下一章将进一步为 LLM 接入工具调用能力。尽管届时暂不涉及多步循环，但这是使 LLM 具备外部执行能力的关键第一步。
 
-#### `chapter04_short_term_memory.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04_short_term_memory.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter04/chapter04_short_term_memory.ipynb)）
+#### `chapter04_short_term_memory.ipynb`（[查看中文注释 Notebook](../code/chapter04/chapter04_short_term_memory.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter04/chapter04_short_term_memory.ipynb)）
 
 #### 第 4 章：记忆与上下文工程
 
@@ -1716,7 +1716,7 @@ from illustrated_agents.chapters.ch4 import what_we_built_lt; what_we_built_lt
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

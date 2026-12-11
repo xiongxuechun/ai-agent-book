@@ -22,7 +22,7 @@
   const state = {
     chapterIdx: 0,
     mode: localStorage.getItem("agai_mode") || "zh",                // zh | bilingual | parallel | en
-    theme: localStorage.getItem("agai_theme2") || "light",          // light | paper | dark
+    theme: localStorage.getItem("agai_theme3") || "paper",          // paper | light | dark
     codeTheme: localStorage.getItem("agai_code_theme") || "dark",   // dark | adaptive
     width: localStorage.getItem("agai_width") || "standard",        // standard | wide
     font: localStorage.getItem("agai_font2") || "sans",             // sans | serif
@@ -86,8 +86,9 @@
     const isEn = state.mode === "en";
     let html = `
       <div class="spine-header">
+        <div class="spine-kicker">AI AGENT MONOGRAPH</div>
         <div class="spine-header-title">${isEn ? BOOK.book_title_en : BOOK.book_title_zh}</div>
-        <div class="spine-header-authors">Maarten Grootendorst &amp; Jay Alammar</div>
+        <div class="spine-header-sub">${isEn ? "System Architecture &amp; Annotated TinyAgent" : "系统原理 · 架构图解 · TinyAgent 代码实现"}</div>
       </div>
     `;
     let lastPart = "";
@@ -287,10 +288,16 @@
     let panelBody = "";
     if (active.kind === "py") {
       const m = active.data;
+      const ghLink = m.github_url
+        ? `<a class="nav-btn bordered" href="${m.github_url}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-1);"><span>本仓源码</span>${ICONS.ext}</a>`
+        : "";
       panelBody = `
         <div class="wb-toolbar">
-          <span>TinyAgent 模块源码 · <code>${m.rel_path}</code></span>
-          <button class="nav-btn bordered" data-copy-raw-zh="${encodeURIComponent(m.raw_zh)}" data-copy-raw-en="${encodeURIComponent(m.raw_en)}">${ICONS.copy}<span>复制模块源码</span></button>
+          <span>TinyAgent 中文注释源码 · <code>${m.rel_path}</code></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${ghLink}
+            <button class="nav-btn bordered" data-copy-raw-zh="${encodeURIComponent(m.raw_zh)}" data-copy-raw-en="${encodeURIComponent(m.raw_en)}">${ICONS.copy}<span>复制源码</span></button>
+          </div>
         </div>
         <div class="code-frame${wrapCls}">
           <div class="code-bar">
@@ -340,10 +347,16 @@
         })
         .join("");
 
+      const nbGhLink = nb.github_url
+        ? `<a class="nav-btn bordered" href="${nb.github_url}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-1);"><span>本仓 Notebook</span>${ICONS.ext}</a>`
+        : "";
       panelBody = `
         <div class="wb-toolbar">
-          <span>配套 Notebook · <code>${nb.rel_path}</code></span>
-          <a class="nav-btn bordered" href="${nb.colab_url}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-1);"><span>在 Colab 中运行</span>${ICONS.ext}</a>
+          <span>中文实验 Notebook · <code>${nb.rel_path}</code></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${nbGhLink}
+            <a class="nav-btn bordered" href="${nb.colab_url}" target="_blank" rel="noopener" style="border-bottom:1px solid var(--border-1);"><span>在 Colab 中运行</span>${ICONS.ext}</a>
+          </div>
         </div>
         ${cellsHtml}`;
     }
@@ -383,12 +396,12 @@
     const mastheadBtns = [];
     if (sec.figure_count > 0) {
       mastheadBtns.push(
-        `<button class="nav-btn bordered" id="btn-open-atlas">${ICONS.grid}<span>本章图解 (${sec.figure_count})</span></button>`
+        `<button class="masthead-link" id="btn-open-atlas">${ICONS.grid}<span>本章图谱 (${sec.figure_count})</span></button>`
       );
     }
     if (hasComp) {
       mastheadBtns.push(
-        `<a class="nav-btn bordered" href="#companion-workbench" style="border-bottom:1px solid var(--border-1);">${ICONS.code}<span>配套代码</span></a>`
+        `<a class="masthead-link" href="#companion-workbench">${ICONS.code}<span>TinyAgent 配套代码</span></a>`
       );
     }
 
@@ -415,15 +428,19 @@
                </div>`
             : `<div></div>`
         }
-      </nav>`;
+      </nav>
+      <footer class="chapter-colophon">
+        <span>《图解 AI Agent》系统原理拆解与中文注释代码库 · <a href="https://github.com/xiongxuechun/ai-agent-book" target="_blank" rel="noopener">ai-agent-book</a></span>
+        <span>参考与致谢：原书框架与图解源自 <em>An Illustrated Guide to AI Agents</em>（Maarten Grootendorst &amp; Jay Alammar）</span>
+      </footer>`;
 
-    const eyebrowText = [sec.part_zh, sec.label_zh].filter(Boolean).join(" / ");
+    const eyebrowText = [sec.part_zh, sec.label_zh].filter(Boolean).join("  ·  ");
 
     els.pageContent.innerHTML = `
       <header class="chapter-masthead">
         <div class="masthead-top">
-          <span class="masthead-part">${eyebrowText || "图解 AI Agent"}</span>
-          <div class="masthead-actions">${mastheadBtns.join("")}</div>
+          <span class="masthead-part">${eyebrowText || "导读"}</span>
+          <div class="masthead-meta-links">${mastheadBtns.join("")}</div>
         </div>
         <h1 class="masthead-title-zh">${sec.title_zh}</h1>
         <div class="masthead-title-en">${lblEn}${sec.title_en}</div>
@@ -651,7 +668,7 @@
   document.querySelectorAll("[data-set-theme]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.theme = btn.getAttribute("data-set-theme");
-      localStorage.setItem("agai_theme2", state.theme);
+      localStorage.setItem("agai_theme3", state.theme);
       applyPreferences();
     });
   });

@@ -378,7 +378,7 @@ print(result)
 }
 ```
 
-上面省略了过长的预测文本（完整输出可参见本书配套的 [GitHub 代码仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)）。最终通过率得分为 1.0，说明模型准确遵循了全部指令！
+上面省略了过长的预测文本（完整输出可参见本书配套的 [GitHub 代码仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)）。最终通过率得分为 1.0，说明模型准确遵循了全部指令！
 
 #### LLM-as-a-Judge
 
@@ -687,7 +687,7 @@ Agent 行动引发的后果远比单纯的 LLM 严重：它的操作可能是发
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch7.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch7.py)）
+#### `ch7.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch7.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch7.py)）
 
 ```python
 from dataclasses import dataclass
@@ -764,7 +764,7 @@ what_we_built = ChapterOverview(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter07.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter07/chapter07.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter07/chapter07.ipynb)）
+#### `chapter07.ipynb`（[查看中文注释 Notebook](../code/chapter07/chapter07.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter07/chapter07.ipynb)）
 
 #### 第 7 章 · 评估 Agent
 
@@ -776,7 +776,7 @@ what_we_built = ChapterOverview(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

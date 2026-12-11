@@ -1,7 +1,10 @@
-# macOS & Editor
+# macOS & Editor & Python caches
 .DS_Store
 .vscode/
 .idea/
+__pycache__/
+*.py[cod]
+*.egg-info/
 
 # Raw source e-books, PDFs & generated EPUBs (keep local only)
 *.epub

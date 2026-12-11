@@ -1,138 +1,136 @@
 <div align="center">
 
-<img src="site/assets/cover.png" alt="An Illustrated Guide to AI Agents" width="196" />
+<img src="site/assets/cover-zh.png" alt="图解 AI Agent 封面" width="210" />
 
-# 图解 AI Agent (`ai-agent-book`)
+# 图解 AI Agent（`ai-agent-book`）
 
-**《An Illustrated Guide to AI Agents》在线中英双语精读 & 中文 Markdown 全书**
-
-*从文字到动作，从大语言模型到智能体：用 329 幅架构图解与约 600 行纯 Python 拆解 AI Agent 的底层原理*
+**从大语言模型到自主系统：AI Agent 底层原理、系统架构拆解与 `TinyAgent` 代码实现**
 
 <p>
-  <a href="https://xiongxuechun.github.io/ai-agent-book/"><img src="https://img.shields.io/badge/在线阅读-交互式双语精读站-0969da?style=flat-square" alt="在线双语精读站" /></a>
-  <a href="./chapters/README.md"><img src="https://img.shields.io/badge/GitHub直读-全书12章Markdown-1f883d?style=flat-square" alt="全书 12 章 Markdown" /></a>
-  <a href="./chapters/README.md"><img src="https://img.shields.io/badge/架构图解-329幅高清原图-8250df?style=flat-square" alt="329 幅架构图解" /></a>
-  <a href="https://xiongxuechun.github.io/ai-agent-book/#05-tool-use"><img src="https://img.shields.io/badge/代码实战-TinyAgent与16个Notebook-bf8700?style=flat-square" alt="16 个实战 Notebook" /></a>
+  <a href="https://xiongxuechun.github.io/ai-agent-book/"><img src="https://img.shields.io/badge/在线阅读站-中文排版与图谱工作台-9E3B24?style=flat-square" alt="在线阅读站" /></a>
+  <a href="./chapters/README.md"><img src="https://img.shields.io/badge/全书章节-12篇中文Markdown-2B547E?style=flat-square" alt="全书章节 Markdown" /></a>
+  <a href="./code/README.md"><img src="https://img.shields.io/badge/配套源码-TinyAgent中文注释与16个Notebook-1F6F50?style=flat-square" alt="TinyAgent 与 16 个 Notebook" /></a>
+  <a href="./glossary.md"><img src="https://img.shields.io/badge/术语规范-核心术语与缩写速查表-5C5850?style=flat-square" alt="核心术语表" /></a>
 </p>
 
-<h3>
-  <a href="https://xiongxuechun.github.io/ai-agent-book/">进入在线双语精读站 ↗</a>
+<p>
+  <a href="https://xiongxuechun.github.io/ai-agent-book/"><b>进入在线阅读站 ↗</b></a>
   &nbsp;·&nbsp;
   <a href="./chapters/01-introduction.md">从第 1 章开始阅读</a>
   &nbsp;·&nbsp;
   <a href="./chapters/README.md">全书章节目录</a>
   &nbsp;·&nbsp;
+  <a href="./code/README.md">配套中文注释代码库</a>
+  &nbsp;·&nbsp;
   <a href="./glossary.md">核心术语表</a>
-</h3>
+</p>
 
 </div>
 
 ---
 
-## 这本书讲什么：从大语言模型到智能体
+## 项目概览：为什么做这套架构拆解与工程重构
 
-大语言模型（LLM）本质上是一个**无状态的文本输入、文本输出系统**：它读入一串 Token，预测并生成下一串 Token。两次调用之间它既不会改变自身权重，也不会记住刚才发生过什么，更无法直接读写文件、查询数据库或运行测试。
+大语言模型（LLM）本身是一个**无状态的文本生成函数**：给定一段输入 Token 序列，按概率自回归预测后续 Token。两次请求之间，它既不会主动保存状态，也无法直接读写本地文件、查询数据库或运行单元测试。
 
-要把一个只会聊天的大模型变成能够自主推进复杂任务的智能体（Agent），核心在于围绕模型搭建一套完整的运行外壳（**Agent Harness**）：
+真正让模型具备自主推进复杂任务能力的，是围绕模型搭建的外围运行系统——**Agent Harness**：
 
-> **Agent = Model（模型权重） + Harness（记忆 · 工具 · 规划循环 · 校验与环境边界）**
+> **`Agent = Model（推理大脑） + Agent Harness（记忆与上下文工程 · 工具与协议 · 规划反思循环 · 评估与权限边界）`**
 
-Maarten Grootendorst 与 Jay Alammar（《图解大模型》*Hands-On Large Language Models* 作者组合）在新作 ***An Illustrated Guide to AI Agents*** 中，用 **329 幅层层递进的原创示意图** 和一个从零手写的教学级框架 **`TinyAgent`**，把现代 AI Agent 拆解为 10 个核心技术章节：
+本项目围绕这一核心工程主线，将 AI Agent 从底层原理到生产落地完整梳理为一套**图文与代码闭环的知识库**：
+
+1. **系统化章节文档与在线阅读站**：完整覆盖从基础 LLM、推理大模型到专用代码 Agent 的 10 个核心技术章节（含前言与后记共 12 篇文档，配 329 幅原理解析图），支持 GitHub Markdown 直读与无干扰在线书卷式阅读。
+2. **8 幅自绘中文系统架构图谱**：严格对齐各章技术脉络与统一术语规范，提炼全书关键机制（训练时 vs 测试时计算、记忆与上下文工程四步链路、MCP 与 Skills 三层渐进式披露、ReAct 控制闭环、`pass@k` 与 `pass^k` 可靠性评估、多 Agent 与多模态/代码 Agent 架构）。
+3. **自托管中文架构注释版 `TinyAgent` 与 16 个实战 Notebook（[`code/`](./code/README.md)）**：摆脱重型黑盒框架依赖，用标准库纯 Python 逐章实现 `LLM`、`Memory`、`Tools`、`MCPClient`、`Skills`、`ReAct / NativeReAct`、自动评估器与本地终端代码 Agent，并为全部源码与实验 Notebook 补充了完整的中文架构拆解与行内注释。
 
 <div align="center">
-  <img src="site/assets/readme/01-book-anatomy.png" alt="全书 10 章 AI Agent 核心架构解剖图" width="860" />
+  <img src="site/assets/readme/01-book-anatomy.png" alt="AI Agent 与 Agent Harness 全局系统架构图" width="880" />
 </div>
-
-全书沿着一条清晰的工程脉络展开：**先讲透作为“大脑”的大语言模型与推理型大模型（第 1–3 章），再逐块装上记忆与上下文工程（第 4 章）、工具与开放协议（第 5 章）、规划与反思循环（第 6 章）以及轨迹级评估闭环（第 7 章），最后延伸至多智能体协作、多模态视觉感知与沙箱代码智能体（第 8–10 章）。**
 
 ---
 
-## 核心内容与章节导览
+## 核心技术脉络与架构图解（第 1–10 章）
 
-### 一、基石与推理大脑（第 1–3 章）：从预测下一个 Token 到“慢思考”推理
+### 一、推理大脑的演进（第 1–3 章）：从预测下一个 Token 到测试时计算
 
-> **直达章节**：[第 1 章：引言](./chapters/01-introduction.md) · [第 2 章：大语言模型](./chapters/02-large-language-models.md) · [第 3 章：推理型大语言模型](./chapters/03-reasoning-llms.md)
+> **阅读入口**：[第 1 章：引言](./chapters/01-introduction.md) · [第 2 章：大语言模型](./chapters/02-large-language-models.md) · [第 3 章：推理型大语言模型](./chapters/03-reasoning-llms.md) ｜ **配套代码**：[`ch1.py`](./code/src/illustrated_agents/chapters/ch1.py) · [`ch2.py`](./code/src/illustrated_agents/chapters/ch2.py) · [`chapter03.ipynb`](./code/chapter03/chapter03.ipynb)
 
-并非所有任务都需要自治智能体。**第 1 章**首先界定了**能动性（Agency）的连续光谱**：如果任务步骤完全固定，确定性代码与预设工作流更便宜、也更稳定；只有当执行路径无法预先写死、模型必须根据环境反馈动态决定下一步时，才真正进入 Agent 的领地。围绕模型构建上下文、执行工具、管理状态与实施安全护栏的外围系统，就是 **Harness**。
+并非所有业务场景都需要自治 Agent。**第 1 章**首先界定了**能动性（Agency）的连续光谱**：当执行步骤固定可预期时，确定性代码或预设工作流成本更低、稳定性更高；只有当任务路径依赖外部环境的动态反馈、模型必须自主决定下一步动作与终止时机时，才需要引入完整的 `Agent = Model + Agent Harness` 架构。
 
-**第 2 章**拆解大模型如何运转与训练：分词器将文本切分为 Token ID，Transformer 通过自注意力机制（从标准多头注意力 MHA 演进到节省 KV Cache 显存的 **GQA 分组查询注意力**与 **MLA 多头潜在注意力**）并行建模上下文，再历经**预训练 → 监督微调（SFT）→ 偏好对齐（RLHF / DPO / GRPO）**三阶段后训练，习得遵循指令的能力。
+**第 2 章**剖析大语言模型的内部构造与训练流水线：文本经分词器映射为 Token，在 Transformer 解码器中通过自注意力机制建立上下文关联；工程上为降低长上下文推理的显存带宽瓶颈，注意力架构从标准多头注意力逐步演进至 **KV Cache**、**分组查询注意力（GQA）/ 多查询注意力（MQA）**、**多头潜在注意力（MLA）** 与 **DeepSeek 稀疏注意力（DSA）**，并结合 **混合专家模型（MoE）** 在扩大总参数容量的同时控制单 Token 激活开销；模型能力则经由预训练与后训练（监督微调 `SFT`、强化学习 `RL` / `RLVR` / `GRPO`）逐步成型。
 
-**第 3 章**聚焦支撑现代 Agent 复杂决策的关键跃迁——**推理型大语言模型（Reasoning LLMs）**。传统自回归模型无论面对简单问答还是复杂排障，生成每个 Token 消耗的前向算力几乎固定；推理型大模型则将算力投入从**训练时扩展（Train-Time Scaling）**延伸到**测试时计算扩展（Test-Time Scaling）**：
+**第 3 章**聚焦支撑复杂 Agent 决策的核心跃迁——算力投入重心从**训练时计算（Train-Time Compute）**转向**测试时计算（Test-Time Compute）**，并归纳为两条清晰的技术路径：
 
 <div align="center">
-  <img src="site/assets/readme/02-reasoning-scaling.png" alt="传统自回归大模型与推理型大模型的范式对比" width="860" />
+  <img src="site/assets/readme/02-reasoning-scaling.png" alt="训练时计算向测试时计算的范式转移：基于验证器的搜索与修改提议分布" width="880" />
 </div>
 
-- **用推理换准确度**：模型在给出最终结论前，先在 `<think> ... </think>` 轨迹中显式展开思维链（CoT），自主完成问题拆解、中间假设验证与错误路径回溯。
-- **验证器与可验证奖励强化学习（RLVR）**：借助结果奖励模型（ORM）、过程奖励模型（PRM）或代码单测/数学答案等确定性检验器，以 **DeepSeek-R1-Zero（基于 GRPO 算法）** 为代表的训练范式无需人工逐步标注推理过程，就能让模型在强化学习中自然涌现出自我核查与长程推理能力。
+- **路径一：基于验证器的搜索（不改模型权重）**：通过思维链（`CoT`）、草稿链（`CoD`）或最少到最多提示（`LtM`）采样多条候选推理路径，再借助**自洽性（Self-Consistency）多数投票**，或引入**结果奖励模型（ORM）/ 过程奖励模型（PRM）**执行 **Best-of-N 采样**择优。
+- **路径二：修改提议分布（将推理内化进权重）**：先用高质量推理轨迹做 `SFT`（如 `s1`），再通过**基于可验证奖励的强化学习（RLVR）**与 **GRPO**（如 `DeepSeek-R1-Zero` / `DeepSeek-R1`），仅凭数学答案或单测通过率等客观信号，驱动模型自主涌现出长思维链拆解、假设回溯与自我核查能力。
 
 ---
 
-### 二、记忆与上下文工程（第 4 章）：把上下文当作稀缺预算来管理
+### 二、记忆与上下文工程（第 4 章）：管理有限的注意力预算
 
-> **直达章节**：[第 4 章：记忆与上下文工程](./chapters/04-memory.md)（含 [在线双语精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#04-memory)）
+> **阅读入口**：[第 4 章：记忆与上下文工程](./chapters/04-memory.md) ｜ **配套代码**：[`memory.py`](./code/src/illustrated_agents/memory.py) · [`chapter04.ipynb`](./code/chapter04/chapter04.ipynb) · [`short_term_memory.ipynb`](./code/chapter04/chapter04_short_term_memory.ipynb) · [`long_term_memory.ipynb`](./code/chapter04/chapter04_long_term_memory.ipynb)
 
-模型只看得见当前上下文窗口里的内容。指令、历史对话、检索文档和几万行的工具输出都在争抢同一块窗口；把所有内容一股脑塞进去，不仅推高延迟和费用，还会导致关键约束被噪声淹没，引发**上下文腐烂（Context Rot）**。**上下文工程（Context Engineering）**解决的核心问题，就是决定在每一步推理时让模型看见什么、不看见什么。
-
-本书参照人类认知机制，将智能体记忆划分为协同工作的四个层次，并配套给出了完整的工程实现：
+模型每次推理只能看到当前上下文窗口内的 Token。随着多轮对话、检索片段与工具返回日志不断累加，一味堆砌上下文不仅推高推理成本，更会稀释关键指令的注意力权重，触发“中间迷失”与上下文退化。**第 4 章**将 Agent 记忆拆解为**短期记忆**与**长期记忆**，并系统提炼了**上下文工程（Context Engineering）**的四步优化链路：
 
 <div align="center">
-  <img src="site/assets/readme/03-memory-context.png" alt="智能体四层记忆体系与上下文压缩机制" width="860" />
+  <img src="site/assets/readme/03-memory-context.png" alt="Agent 短期与长期记忆体系及上下文工程四步优化链路" width="880" />
 </div>
 
-- **工作记忆（Working Memory）与上下文压缩（Compaction）**：对应当前活跃的上下文窗口。当长程任务逼近窗口阈值时，系统保留最近若干轮完整交互以维持当前现场感，同时将早期冗长历史提炼为高密度摘要，或者把大块工具日志落盘、仅向模型返回末尾关键行与文件路径。
-- **情景记忆（Episodic Memory）与语义记忆（Semantic Memory）**：跨会话的交互轨迹与经验沉淀为情景记忆；外部领域知识则通过分块嵌入、**向量语义检索 + BM25 关键词混合检索 + 重排（Reranking）**，以及捕获实体关系的**知识图谱（Knowledge Graphs）**按需注入上下文。
-- **程序性记忆（Procedural Memory）**：沉淀在模型权重、系统提示词与项目规则文件（如 `AGENTS.md`）中的行为准则，决定智能体“做事的方式”。
+- **短期记忆（对话记忆）**：直接驻留在当前上下文窗口中。面对长程交互，工程上通过**截断（Trimming，滑动保留最近 $N$ 轮）**与**摘要压缩（Summarization，调用 LLM 将早期对话滚动提炼为结构化状态摘要）**控制窗口体积。
+- **长期记忆（持久化检索与 Agentic RAG）**：跨会话留存情景记忆、语义记忆与程序性记忆。从基于分块嵌入与余弦相似度的基础 **RAG**（以及引入艾宾浩斯遗忘曲线衰减的 `MemoryBank`），进一步演进至由 Agent 自主决定检索时机与改写查询的 **Agentic RAG**——典型代表包括模仿卡片盒笔记法构建双链记忆网络的 **`A-MEM`**，以及在推理链中途按需发起检索的 **`Search-o1`**。
+- **上下文工程四步法与“上下文即规范”**：围绕 **追踪与存储 → 筛选（利用最大边缘相关性 MMR 兼顾相关与多样） → 压缩 → 排序（核心规范置于窗口首尾）** 精细编排输入，并通过结构化规范文档（如 `PLAN.md`）约束长程任务状态。
 
 ---
 
-### 三、工具使用、MCP 协议与 Agent Skills（第 5 章）：给大模型装上双手
+### 三、工具使用、工具学习与协议（第 5 章）：连接语言推理与外部环境
 
-> **直达章节**：[第 5 章：工具使用、工具学习与协议](./chapters/05-tool-use.md)（含 [在线双语精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#05-tool-use)）
+> **阅读入口**：[第 5 章：工具使用、工具学习与协议](./chapters/05-tool-use.md) ｜ **配套代码**：[`tools.py`](./code/src/illustrated_agents/tools.py) · [`mcp.py`](./code/src/illustrated_agents/mcp.py) · [`chapter05_native_tool_calling.ipynb`](./code/chapter05/chapter05_native_tool_calling.ipynb) · [`chapter05_mcp.ipynb`](./code/chapter05/chapter05_mcp.ipynb) · [`chapter05_skills.ipynb`](./code/chapter05/chapter05_skills.ipynb)
 
-工具连接了语言推理与真实外部世界。**需要注意的是，大模型本身从不直接执行函数**——它只是根据工具的名称、功能描述与类型化参数定义（JSON Schema），输出一段结构化的调用请求；真正校验参数、控制权限、在沙箱中执行函数并将结果回填进下一轮消息的，是外围的 Harness。
+工具是 Agent 感知并改变外部环境的唯一通道。需要明确一个关键工程边界：**大模型本身并不执行任何代码或 API**——它只是依据工具定义（JSON Schema）输出结构化的调用意图，真正执行函数、隔离异常并将观察结果写回上下文的始终是 **Agent Harness**。
 
-随着工具数量增长，工程上很快会遇到两个棘手问题：**第一，每个应用都要为每套数据源重写胶水代码（$N \times M$ 适配困境）；第二，几十上百个工具的 Schema 定义在第一轮用户输入前就会吃掉上万 Token 的上下文预算。** 第 5 章详细剖析了应对这两大难题的行业标准：
+围绕完整的五阶段工具流水线（**工具创建 → 工具定义 → 工具选择 → 工具调用 → 工具输出处理**）与三类**工具学习**范式（上下文学习 `ICL`、如 `Toolformer` 的监督微调 `SFT`、以及如 `ToolRL` / `Search-R1` 的强化学习 `RL`），**第 5 章**重点拆解了解决“异构工具接入碎片化”与“海量工具定义撑爆上下文”的两大核心架构机制：
 
 <div align="center">
-  <img src="site/assets/readme/04-tools-mcp-skills.png" alt="MCP 模型上下文协议与 Agent Skills 渐进式披露机制" width="860" />
+  <img src="site/assets/readme/04-tools-mcp-skills.png" alt="模型上下文协议（MCP）架构与 Skills 三层渐进式披露机制" width="880" />
 </div>
 
-- **原生工具学习（Tool Learning）**：回顾 Toolformer 自监督工具调用与 Gorilla 面向海量 API 文档的微调方法，理解现代大模型如何原生输出精准的函数调用。
-- **MCP（Model Context Protocol，模型上下文协议）**：如同 AI 应用连接外部世界的统一接口标准。通过 **MCP Host / Client / Server** 三层架构，将工具（Tools）、结构化资源（Resources）与提示模板（Prompts）解耦，一次实现即可被任意兼容客户端复用。
-- **Agent Skills（渐进式披露能力包）**：将特定领域的标准作业流程（`SKILL.md`）、确定性脚本（`scripts/`）与参考文档封装为本地目录。会话启动时**仅加载约 30 Token 的 YAML 名称与简介**；只有当任务真正命中该技能时，智能体才按需读取完整操作指南与配套脚本，使海量专业能力与干净上下文得以兼得。
+- **模型上下文协议（MCP）**：通过 **MCP Host（Agent 宿主）— MCP Client（一对一连接层）— MCP Server（外部服务封装）** 三层标准架构，统一暴露 `Tools`、`Resources` 与 `Prompts`，消除应用与数据源之间的重复适配代码。
+- **Skills（技能扩展包）与三层渐进式披露（Progressive Disclosure）**：将特定领域的程序性知识封装为包含 `SKILL.md` 与绑定资源的独立目录：
+  1. **第 1 层（元数据常驻）**：启动时仅向系统上下文注入 YAML 头部的 `name` 与 `description`；
+  2. **第 2 层（指令按需加载）**：仅当模型判定任务匹配并激活该技能时，才读取完整 `SKILL.md` 规程；
+  3. **第 3 层（挂载绑定资源）**：执行过程中再按需调用目录下的附属脚本与细分参考模板，以极低上下文开销挂载数十项专业能力。
 
 ---
 
-### 四、规划与反思循环（第 6 章）：ReAct 推理行动闭环与自我纠错
+### 四、规划与反思（第 6 章）：ReAct 自主闭环与持续自我改进
 
-> **直达章节**：[第 6 章：规划与反思](./chapters/06-planning-and-reflection.md)（含 [在线双语精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#06-planning-and-reflection)）
+> **阅读入口**：[第 6 章：规划与反思](./chapters/06-planning-and-reflection.md) ｜ **配套代码**：[`agent.py`](./code/src/illustrated_agents/agent.py) · [`planning.py`](./code/src/illustrated_agents/planning.py) · [`chapter06.ipynb`](./code/chapter06/chapter06.ipynb) · [`chapter06_native_react.ipynb`](./code/chapter06/chapter06_native_react.ipynb)
 
-没有反馈回路的系统，只会把自己的第一次猜测直接交付出去。面对多步骤复杂目标，第 6 章系统梳理了让智能体“先想清楚再动手、做错了能自己改”的核心范式：
-
-- **任务拆解与搜索规划**：从零样本/少样本计划生成（Plan-and-Solve），到在每一步展开多个候选分支、结合评估器做广度或深度搜索的**思维树（Tree of Thoughts, ToT）**。
-- **ReAct（Reason + Act）主循环**：现代生产级 Agent 最核心的运行骨架。它不要求模型一口气算出终局答案，而是让**推理（判断当前缺什么信息、下一步该做什么） → 行动（发起工具调用） → 观察（读取工具返回的真实结果）**交替循环，每一步都以环境的真实反馈校准下一步判断。
-- **自我反思（Self-Refine & Reflexion）与原生交错推理**：将报错堆栈、测试失败或评审意见转化为语言反馈写入短期记忆，驱动模型针对性修正；并进一步探讨在 `<think>` 推理块内部原生交错调用工具的前沿后训练方法（包括测试时强化学习 TTRL）。
-
-在配套的 `TinyAgent` 中，这套完整的 ReAct 单步执行逻辑不到 20 行 Python 代码即可看清全貌：
+面对无法一步到位的复杂目标，Agent 需要兼具全局拆解与动态应变能力。**第 6 章**从**任务拆解**（隐式 `CoT` 推理，以及先制定全局步骤清单再逐步执行的显式规划如 `Plan-and-Solve`）推进到**行动序列规划**的核心骨架——**ReAct（推理 + 行动交替循环）**，并进一步覆盖**持续自我改进机制**（单轮迭代打磨的 `Self-Refine`、将失败轨迹转化为语言经验存入记忆的 `Reflexion`，以及测试阶段强化学习 `TTRL` 与自博弈进化的 `R-Zero`）：
 
 <div align="center">
-  <img src="site/assets/readme/05-react-tinyagent.png" alt="TinyAgent 核心 ReAct 循环逐步拆解" width="860" />
+  <img src="site/assets/readme/05-react-tinyagent.png" alt="TinyAgent 核心 ReAct 自主循环与环境反馈闭环" width="880" />
 </div>
+
+在本仓库 [`code/src/illustrated_agents/agent.py`](./code/src/illustrated_agents/agent.py) 中，驱动整个 `TinyAgent` 的单步控制循环浓缩为不到 20 行清晰的 Python 代码：
 
 ```python
 def _step(self) -> str | None:
-    # 1. 组装当前记忆与可用工具 Schema，交由大模型推理下一步决策
+    # 1. 组装当前记忆消息（含 System 指令、历史轨迹与激活的 Skills），连同工具 Schema 送入 LLM
     response = self.llm.generate(
         self.memory.get_messages(), tools=self.tools.schemas
     )
     self.memory.add("assistant", response.content, tool_call=response.tool_call)
 
-    # 2. 若模型判断任务已完成且无需继续调用工具，直接返回最终结果
+    # 2. 终止判定：若模型未发起工具调用，说明已得出最终结论，退出循环返回答案
     if self.tools.is_done(response):
         return response.content
 
-    # 3. 否则由 Harness 执行工具，并将环境观察结果写回记忆，进入下一轮循环
+    # 3. 行动与观察：由 Harness 执行工具，将真实环境反馈写回记忆，驱动下一轮推理
     result = self.tools.execute(response)
     role, observation = self.tools.observation(result)
     self.memory.add(role, observation)
@@ -141,142 +139,135 @@ def _step(self) -> str | None:
 
 ---
 
-### 五、评估 Agent（第 7 章）：全轨迹评测与生产级可靠性度量
+### 五、评估 Agent（第 7 章）：轨迹评估与生产级可靠性度量
 
-> **直达章节**：[第 7 章：评估 Agent](./chapters/07-evaluating-agents.md)（含 [在线双语精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#07-evaluating-agents)）
+> **阅读入口**：[第 7 章：评估 Agent](./chapters/07-evaluating-agents.md) ｜ **配套代码**：[`ch7.py`](./code/src/illustrated_agents/chapters/ch7.py) · [`chapter07.ipynb`](./code/chapter07/chapter07.ipynb)
 
-如果一个智能体每一步有 95% 的成功率，连续执行 10 步不出差错的概率大约只剩 $0.95^{10} \approx 60\%$。微小偏差会在多步循环中不断累积放大；与此同时，智能体还可能“猜对了最终答案，却选错了工具、传错了参数或浪费了十倍 Token”。因此，评估智能体绝不能只看最后那句输出。
+单步准确率 95% 的系统连续执行 10 步，全程无误的概率仅约 $0.95^{10} \approx 59.9\%$；此外，Agent 完全可能在选错工具、越权操作或空耗十倍 Token 后侥幸猜对最终文本。**第 7 章**在梳理主流公开基准（软件工程 `SWE-bench`、函数调用 `BFCL`、真实桌面环境 `OSWorld`、通用助手 `GAIA`）的基础上，建立起面向生产的完整评估框架：
 
 <div align="center">
-  <img src="site/assets/readme/06-evaluation-reliability.png" alt="轨迹级评估流水线与 pass@k / pass^k 可靠性指标对比" width="860" />
+  <img src="site/assets/readme/06-evaluation-reliability.png" alt="结果评估与轨迹评估对比，以及 pass@k 与 pass^k 可靠性指标" width="880" />
 </div>
 
-- **轨迹级评估（Trajectory Evaluation）**：同时审视**最终结果**与**中间完整执行轨迹**——工具选择是否恰当、参数结构是否合法、是否陷入死循环、调用延迟与 Token 成本是否在预算之内。
-- **代码校验优先，模型裁判兜底**：能用确定性代码检查的（JSON 解析、精确匹配、单元测试、引用核验），一律优先用代码，既快又准且零方差；针对开放式回答与推理合理性，再引入 **LLM-as-a-Judge（大模型裁判）**，并通过成对比较位置交换、明确评分量表（Rubric）消解模型偏爱长文和特定位置的固有偏差。
-- **区分能力上限（`pass@k`）与交付稳定性（`pass^k`）**：`pass@k` 衡量尝试 $k$ 次至少成功 1 次的概率，反映模型探索解空间的**上限**；而面向真实生产业务的 **`pass^k`** 要求 $k$ 次独立运行**全部成功**（单次成功率 70% 时，$\text{pass}^5 \approx 16.8\%$），直接揭示系统能否稳定上线交付。本章还系统解读了 **BFCL**（函数调用基准）与 **GAIA**（通用助手基准）的设计思路。
+- **结果评估（Outcome）与轨迹评估（Trajectory Evaluation）并重**：对可客观验证的任务优先使用精确匹配与程序化校验（单元测试、JSON 结构断言）；对开放式输出引入配合明确**评分量表（Rubric）**的 **`LLM-as-a-Judge`**；同时对中间轨迹的工具选型、参数合法性、步骤冗余度与 Token 开销进行全链路审查。
+- **区分能力上限 `pass@k` 与生产交付可靠性 `pass^k`**：`pass@k` 统计 $k$ 次尝试中**至少成功 1 次**的概率，适合衡量搜索采样潜能；而 **`pass^k`** 要求 $k$ 次独立运行**全部成功**——单次成功率 70% 的 Agent 在 $\text{pass}^5$ 下仅剩 $16.8\%$，直观暴露线上交付的一致性短板，并配合安全性红队测试构成上线准入护栏。
 
 ---
 
-### 六、专用智能体进阶（第 8–10 章）：多 Agent 协同、多模态感知与代码智能体
+### 六、专用 Agent 系统实战（第 8–10 章）：多 Agent 协作、多模态理解与代码 Agent
 
-> **直达章节**：[第 8 章：多 Agent 系统](./chapters/08-multi-agent-systems.md) · [第 9 章：多模态理解](./chapters/09-multi-modal-understanding.md) · [第 10 章：代码 Agent 与代码大模型](./chapters/10-code-agents-and-code-llms.md)
+> **阅读入口**：[第 8 章：多 Agent 系统](./chapters/08-multi-agent-systems.md) · [第 9 章：多模态理解](./chapters/09-multi-modal-understanding.md) · [第 10 章：代码 Agent 与代码大模型](./chapters/10-code-agents-and-code-llms.md) ｜ **配套代码**：[`chapter08.ipynb`](./code/chapter08/chapter08.ipynb) · [`ch9.py`](./code/src/illustrated_agents/chapters/ch9.py) · [`cli.py`](./code/src/illustrated_agents/cli.py) · [`chapter10.ipynb`](./code/chapter10/chapter10.ipynb)
 
-全书第二部分将第一部分的通用原子模块组合起来，深入三大高价值落地方向：
+第二部分将前七章的基础模块组合落地，深入剖析三类最具代表性的专用 Agent 系统：
 
 <div align="center">
-  <img src="site/assets/readme/08-multiagent-code.png" alt="第 8-10 章多智能体 MCP+A2A 协同栈、多模态感知与沙箱代码智能体" width="860" />
+  <img src="site/assets/readme/08-multiagent-code.png" alt="多 Agent 系统与 A2A 协议、多模态编码与三类连接器、代码 Agent 与代码大模型" width="880" />
 </div>
 
-1. **多 Agent 系统与 A2A 协议（第 8 章）**
-   - **子智能体上下文隔离**：让一个探索子智能体在独立上下文中翻阅 25 个文件（消耗 4 万 Token），最后只把 200 Token 的结论摘要回传给主智能体，既防止单一窗口过载，又避免检索噪声污染主决策链。
-   - **编排模式与跨智能体协议**：拆解主从监督者（Supervisor）、顺序流水线、动态路由、多角色扮演（CAMEL）与多方辩论模式；详解 Google 提出的 **A2A（Agent2Agent）协议**与 **Agent Card** 能力发现机制，阐明**纵向用 MCP 连接工具、横向用 A2A 协同异构同伴**的现代架构分工。
-2. **多模态理解：给智能体装上眼睛（第 9 章）**
-   - 看不见界面和图表的智能体只能盲猜。本章从 **Vision Transformer（ViT）** 图像分块编码与 **CLIP** 图文对比学习讲起，剖析视觉编码器如何通过投影层与大语言模型对齐（如 LLaVA、Qwen-VL 架构），进而实现多模态思维链（MCoT）、复杂图表文档解析以及面向屏幕界面的视觉定位。
+1. **多 Agent 系统（MAS）与跨系统协议（第 8 章）**
+   - **四类编排拓扑与上下文隔离**：对比集中式、去中心化、层级式与联邦式拓扑，剖析 `CAMEL` 角色扮演与 `MetaGPT` 标准化软件流水线；在工程实践中通过 `Agent-as-Tool` 将专项检索或计算委派给拥有独立窗口的 **Subagent（子 Agent）**，仅将精简结论回传编排器以保护主窗口信噪比。
+   - **A2A 协议与深度研究 Agent**：拆解基于 **Agent Card** 实现异构 Agent 能力发现与任务协同的 **A2A（Agent2Agent）协议**（与纵向连接工具的 `MCP` 互补），并延伸至具备心智理论（`ToM`）的社会模拟沙盒及 `AI 联合科学家`、`Agent Laboratory` 等深度科研系统。
+2. **多模态理解（第 9 章）**
+   - 系统拆解非文本模态如何接入大模型：先由**模态编码器**提取表征（图像 `ViT` / `CLIP`、音频 `wav2vec 2.0` / `Whisper` / `CLAP`、视频 `ViViT` / `TimeSformer`、多模态联合空间 `ImageBind`），再经由三类**模态连接器**——**投影式连接器（MLP 线性映射）**、**查询式连接器（Q-Former 固定数量查询向量提炼）**或**融合式连接器（Transformer 内部交叉注意力层）**对齐至预训练 LLM，赋予 `TinyAgent` 真实图像理解能力。
 3. **代码 Agent 与代码大模型（第 10 章）**
-   - 代码既是软件工程的直接交付物，也是智能体最强大、最通用的行动媒介。本章深入代码大模型的预训练特性（如 **FIM 中间填充**与 **AST 抽象语法树**结构感知）、隔离沙箱构建，以及让模型直接编写简短 Python 脚本一次性串联多次工具调用的 **CodeAct 范式**。
-   - 对比拆解真实软件工程基准 **SWE-bench** 上的两类代表性路线——赋予完整终端自由度的自主循环智能体（如 `SWE-agent`）与极简三阶段定位修复流水线（**`Agentless`**），延伸至操控桌面与浏览器的 **Computer Use**，并在章末动手将 `TinyAgent` 组装成可在终端交互运行的本地编程助手。
+   - **代码工具链与长轨迹上下文管理**：详解文件读写、隔离沙箱执行器、命令行交互、**Computer Use**、基于语法树的 AST 代码检索（如 `ast-grep`）与 SQL 数据分析工具；剖析面向 Prompt 前缀缓存的静态前缀设计、提供全局符号索引的 **Repo Map** 与长程上下文压缩，并引入写文件/执行代码前的**人在回路（Human-in-the-Loop）人工审批护栏**。
+   - **工程基准对比与代码大模型训练**：对比 `SWE-bench` 上自主循环代码 Agent 与固定三阶段流水线 **`Agentless`（定位 → 修复 → 验证）** 的权衡取舍，拆解底层代码大模型“高配比代码预训练 → SFT → 基于单测可验证奖励的 RLVR + 合成数据飞轮”的完整训练路径，最终将全书组件组装为可直接运行的本地终端编程助手 `tinyagent`。
 
 ---
 
-## 从零手写 `TinyAgent`：贯穿全书的实战代码主线
+## 自托管中文注释配套代码库：`TinyAgent`（[`code/`](./code/README.md)）
 
-不同于一上来就封装多层抽象的重型框架教程，本书配套代码从第 1 章仅几十行的最小请求骨架起步，随着章节推进，把模型推理、长短期记忆、函数调用、MCP 客户端/服务端、Skills 按需加载、ReAct 循环、轨迹评估、子智能体以及多模态与终端 CLI 逐块拼装进同一个约 600 行纯 Python 的轻量框架 **`TinyAgent`**：
+为了方便边读边调试，本仓库 [`code/`](./code/README.md) 目录完整托管了中文架构注释版 `illustrated_agents` 源码与全部 **16 个中文实验 Jupyter Notebook**（所有站内代码面板、章节链接与 Colab 按钮均直连本仓库，无需跨仓跳转）：
 
 <div align="center">
-  <img src="site/assets/readme/07-tinyagent-codebase.png" alt="TinyAgent 六大核心模块与全书章节对应关系" width="860" />
+  <img src="site/assets/readme/07-tinyagent-codebase.png" alt="TinyAgent 核心模块架构与全书章节演进关系" width="880" />
 </div>
 
-所有章节的代码实现与 **16 个配套实战 Notebook** 均已内嵌至在线阅读站底部代码工作台及各章 Markdown 末尾，支持一键跳转 Google Colab 运行。
+```bash
+# 克隆本仓库并安装中文注释版 TinyAgent（含终端界面与 MCP 扩展）
+git clone https://github.com/xiongxuechun/ai-agent-book.git
+cd ai-agent-book
+pip install -e "./code[terminal,mcp]"
+
+# 方式 A：使用本地 Ollama 运行支持原生推理与工具调用的 Gemma 4
+ollama pull gemma4:e4b
+tinyagent --model gemma4:e4b --api_base http://localhost:11434/v1
+
+# 方式 B：在本地启动纯静态在线阅读站（零构建依赖）
+python3 -m http.server 8000 --directory site
+```
 
 ---
 
-## 全书章节索引（在线双语精读 + GitHub Markdown）
+## 在线书卷阅读与配套代码工作台
 
-本项目提供**在线交互式双语精读站**与 **GitHub 原生中文 Markdown** 两种阅读入口，共享全部 **329 幅高清原图**与配套代码：
-
-<table>
+<table width="100%">
   <tr>
     <td width="50%" align="center">
       <a href="https://xiongxuechun.github.io/ai-agent-book/">
-        <img src="site/assets/companion/preview_reader_bilingual.png" alt="在线中英双语对照阅读模式" />
+        <img src="site/assets/companion/preview_reader_bilingual.png" alt="在线书卷式阅读界面" />
       </a>
       <br />
-      <b>在线双语精读站（4 种语言模式 + 全文搜索）</b>
-      <br />
-      <sub>支持「中文 / 上下双语 / 左右对照 / EN」无刷新切换、图解灯箱放大、按章图谱索引与 <code>⌘K</code> 全书即时检索</sub>
+      <b>暖纸书卷排版 · 图谱索引与全文检索</b>
     </td>
     <td width="50%" align="center">
       <a href="https://xiongxuechun.github.io/ai-agent-book/#05-tool-use">
-        <img src="site/assets/companion/preview_reader_workbench.png" alt="配套源码与 Notebook 工作台" />
+        <img src="site/assets/companion/preview_reader_workbench.png" alt="本仓中文注释源码与实验 Notebook 工作台" />
       </a>
       <br />
-      <b>配套代码与 Notebook 工作台</b>
-      <br />
-      <sub>内嵌全书 <code>TinyAgent</code> 模块源码与 16 个实验 Notebook，支持深浅主题切换、宽屏阅读与一键打开 Colab</sub>
+      <b>内嵌中文注释源码与 16 个实验 Notebook</b>
     </td>
   </tr>
 </table>
 
-### 第一部分：解构 AI Agent（*The Anatomy of an AI Agent*）
+---
 
-| 章节 | 核心主题与关键技术点 | 在线双语精读 | GitHub Markdown | 原图与配套代码 |
+## 全书章节与配套代码总目录
+
+### 第一部分：解构 AI Agent
+
+| 章节 | 核心原理与工程要点 | 在线阅读站 | Markdown 直读 | 本仓中文源码与实战 Notebook |
 | :--- | :--- | :---: | :---: | :--- |
-| **前言** | 全书阅读路线、硬件与 API 环境准备、配套代码结构 | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#00-preface) | [Markdown](./chapters/00-preface.md) | — |
-| **第 1 章：引言** | Agent 定义、能动性（Agency）光谱、`Model + Harness` 架构、上下文工程初探 | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#01-introduction) | [Markdown](./chapters/01-introduction.md) | 27 图 · `ch1.py` · `chapter01.ipynb` |
-| **第 2 章：大语言模型** | Token 分词、自回归采样、注意力机制（MHA / GQA / MLA）、KV Cache、SFT 与 RLHF / DPO / GRPO | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) | [Markdown](./chapters/02-large-language-models.md) | 45 图 · `ch2.py` · `chapter02.ipynb` |
-| **第 3 章：推理型大语言模型** | 训练时 vs 测试时计算扩展、CoT 思维链、ORM / PRM 验证器、DeepSeek-R1-Zero 与 RLVR | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#03-reasoning-llms) | [Markdown](./chapters/03-reasoning-llms.md) | 50 图 · `chapter03.ipynb` |
-| **第 4 章：记忆与上下文工程** | 工作 / 情景 / 语义 / 程序性四类记忆、滑窗与上下文压缩、混合检索 RAG 与知识图谱、对抗 Context Rot | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#04-memory) | [Markdown](./chapters/04-memory.md) | 34 图 · `ch4.py` · 3 个实战 Notebook |
-| **第 5 章：工具使用、工具学习与协议** | JSON Schema 函数调用、Toolformer / Gorilla 工具微调、**MCP 协议架构**、**Agent Skills 渐进式加载** | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#05-tool-use) | [Markdown](./chapters/05-tool-use.md) | 34 图 · `ch5*.py` · 4 个实战 Notebook |
-| **第 6 章：规划与反思** | 任务拆解、思维树（ToT）、**ReAct 推理行动循环**、Reflexion 语言反馈纠错、原生推理+工具交错训练与 TTRL | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#06-planning-and-reflection) | [Markdown](./chapters/06-planning-and-reflection.md) | 26 图 · `ch6.py` · 2 个实战 Notebook |
-| **第 7 章：评估 Agent** | 轨迹级评估（Trajectory Eval）、确定性校验、**LLM-as-a-Judge** 偏差消解、`pass@k` 与 `pass^k`、BFCL / GAIA | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#07-evaluating-agents) | [Markdown](./chapters/07-evaluating-agents.md) | 12 图 · `ch7.py` · `chapter07.ipynb` |
+| **前言** | 阅读路线、模型运行环境准备、配套实验说明 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#00-preface) | [00-preface.md](./chapters/00-preface.md) | — |
+| **第 1 章：引言** | AI Agent 定义、能动性光谱、`Model + Agent Harness` 架构边界 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#01-introduction) | [01-introduction.md](./chapters/01-introduction.md) | 27 图 · [`ch1.py`](./code/src/illustrated_agents/chapters/ch1.py) · [`chapter01.ipynb`](./code/chapter01/chapter01.ipynb) |
+| **第 2 章：大语言模型** | Token 与对话模板、Transformer、KV Cache / GQA / MLA / DSA / MoE、预训练与后训练 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) | [02-large-language-models.md](./chapters/02-large-language-models.md) | 45 图 · [`llm.py`](./code/src/illustrated_agents/llm.py) · [`chapter02.ipynb`](./code/chapter02/chapter02.ipynb) |
+| **第 3 章：推理型大语言模型** | 训练时 vs 测试时计算、验证器搜索（CoT / ORM / PRM / Best-of-N）、RLVR 与 DeepSeek-R1 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#03-reasoning-llms) | [03-reasoning-llms.md](./chapters/03-reasoning-llms.md) | 50 图 · [`chapter03.ipynb`](./code/chapter03/chapter03.ipynb) |
+| **第 4 章：记忆与上下文工程** | 短期记忆（截断 / 摘要压缩）、长期记忆（RAG / MemoryBank / A-MEM / Search-o1）、上下文工程四步链路 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#04-memory) | [04-memory.md](./chapters/04-memory.md) | 34 图 · [`memory.py`](./code/src/illustrated_agents/memory.py) · [3 个 Notebook](./code/chapter04/) |
+| **第 5 章：工具使用、工具学习与协议** | 五阶段工具流水线、工具学习（ICL / SFT / RL）、**MCP 协议**、**Skills 三层渐进式披露** | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#05-tool-use) | [05-tool-use.md](./chapters/05-tool-use.md) | 34 图 · [`tools.py`](./code/src/illustrated_agents/tools.py) · [`mcp.py`](./code/src/illustrated_agents/mcp.py) · [4 个 Notebook](./code/chapter05/) |
+| **第 6 章：规划与反思** | 任务拆解（Plan-and-Solve）、**ReAct / NativeReAct 循环**、Self-Refine / Reflexion、TTRL 与 R-Zero | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#06-planning-and-reflection) | [06-planning-and-reflection.md](./chapters/06-planning-and-reflection.md) | 26 图 · [`planning.py`](./code/src/illustrated_agents/planning.py) · [2 个 Notebook](./code/chapter06/) |
+| **第 7 章：评估 Agent** | 公开基准（SWE-bench / BFCL / OSWorld / GAIA）、结果评估与 `LLM-as-a-Judge`、轨迹评估、`pass@k` 与 `pass^k` | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#07-evaluating-agents) | [07-evaluating-agents.md](./chapters/07-evaluating-agents.md) | 12 图 · [`ch7.py`](./code/src/illustrated_agents/chapters/ch7.py) · [`chapter07.ipynb`](./code/chapter07/chapter07.ipynb) |
 
-### 第二部分：专用 Agent（*Specialized Agents*）与结语
+### 第二部分：专用 Agent 与结语
 
-| 章节 | 核心主题与关键技术点 | 在线双语精读 | GitHub Markdown | 原图与配套代码 |
+| 章节 | 核心原理与工程要点 | 在线阅读站 | Markdown 直读 | 本仓中文源码与实战 Notebook |
 | :--- | :--- | :---: | :---: | :--- |
-| **第 8 章：多 Agent 系统** | 子智能体上下文隔离、监督 / 顺序 / 路由 / 辩论编排、CAMEL、**A2A 协议与 Agent Card**、**MCP + A2A 协同栈** | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#08-multi-agent-systems) | [Markdown](./chapters/08-multi-agent-systems.md) | 22 图 · `chapter08.ipynb` |
-| **第 9 章：多模态理解** | ViT 视觉编码器、CLIP 对比对齐、多模态投影层（LLaVA / Qwen-VL）、多模态思维链（MCoT）与视觉定位 | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) | [Markdown](./chapters/09-multi-modal-understanding.md) | 50 图 · `ch9.py` · `chapter09.ipynb` |
-| **第 10 章：代码 Agent 与代码大模型** | FIM 中间填充、AST 语法树、**CodeAct**、隔离沙箱、**Computer Use**、**SWE-bench** 与 Agentless、终端 CLI Agent | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#10-code-agents-and-code-llms) | [Markdown](./chapters/10-code-agents-and-code-llms.md) | 20 图 · `ch10.py` · `chapter10.ipynb` |
-| **后记** | 全书技术脉络回顾与未来演进方向 | [在线精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) | [Markdown](./chapters/11-afterword.md) | — |
+| **第 8 章：多 Agent 系统** | 四类编排拓扑、Subagent 上下文隔离、CAMEL / MetaGPT、**A2A 协议**、Agent 社会与深度研究 Agent | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#08-multi-agent-systems) | [08-multi-agent-systems.md](./chapters/08-multi-agent-systems.md) | 22 图 · [`chapter08.ipynb`](./code/chapter08/chapter08.ipynb) |
+| **第 9 章：多模态理解** | 图像/音频/视频编码器（ViT / CLIP / Whisper / ImageBind）、投影式 / 查询式 Q-Former / 融合式连接器 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) | [09-multi-modal-understanding.md](./chapters/09-multi-modal-understanding.md) | 50 图 · [`ch9.py`](./code/src/illustrated_agents/chapters/ch9.py) · [`chapter09.ipynb`](./code/chapter09/chapter09.ipynb) |
+| **第 10 章：代码 Agent 与代码大模型** | 沙箱与 AST 检索、Computer Use、前缀缓存与 **Repo Map**、**SWE-bench** vs **Agentless**、代码大模型 RLVR、终端 CLI | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#10-code-agents-and-code-llms) | [10-code-agents-and-code-llms.md](./chapters/10-code-agents-and-code-llms.md) | 20 图 · [`cli.py`](./code/src/illustrated_agents/cli.py) · [`chapter10.ipynb`](./code/chapter10/chapter10.ipynb) |
+| **后记** | 全书核心架构回顾与未来演进展望 | [阅读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) | [11-afterword.md](./chapters/11-afterword.md) | — |
 
 ---
 
-## 仓库结构与本地运行
+## 仓库目录结构
 
 ```text
 ai-agent-book/
-├── chapters/                           # 全书 12 章中文 Markdown（可在 GitHub 直接图文混排阅读）
-│   ├── README.md                       # Markdown 章节总目录
-│   ├── 00-preface.md                   # 前言
-│   ├── 01-introduction.md              # 第 1 章：引言
-│   ├── ...                             # 第 2～9 章
-│   ├── 10-code-agents-and-code-llms.md # 第 10 章：代码 Agent 与代码大模型
-│   └── 11-afterword.md                 # 后记
-├── site/                               # 在线交互式双语精读站（纯静态、零构建依赖）
-│   ├── index.html                      # 阅读器入口页面
-│   ├── style.css                       # 排版与深浅主题样式
-│   ├── app.js                          # 双语切换、全文检索、图谱灯箱与代码工作台逻辑
-│   ├── data/book_data.js               # 全书双语结构化数据与 16 个配套 Notebook
-│   └── assets/                         # 329 幅原书高清图解与 README 中文架构图
-├── glossary.md                         # AI Agent 核心术语与缩写速查表
-└── .github/workflows/deploy-pages.yml  # GitHub Pages 自动部署工作流
+├── chapters/                           # 全书 12 篇中文 Markdown 章节（支持 GitHub 直接图文阅读）
+├── code/                               # 自托管中文架构注释版 TinyAgent 框架与 16 个实战 Notebook
+│   ├── pyproject.toml                  # Python 包配置（支持 pip install -e ./code）
+│   ├── src/illustrated_agents/         # 核心模块源码（agent / llm / memory / tools / mcp / planning / cli）
+│   └── chapter01/ .. chapter10/        # 按章组织的 16 个中文注释 Jupyter Notebooks
+├── site/                               # 纯静态在线阅读站（书卷纸感排版、图谱灯箱、全文检索与代码工作台）
+│   ├── index.html & style.css & app.js # 前端阅读界面与交互逻辑
+│   ├── data/book_data.js               # 结构化章节与配套代码数据
+│   └── assets/                         # 中文版封面、8 幅自绘中文架构图与 329 幅原理解析图
+├── glossary.md                         # AI Agent 核心专业术语与缩写规范表
+└── .github/workflows/deploy-pages.yml  # GitHub Pages 自动部署配置
 ```
-
-`site/` 为零构建依赖的纯静态站点，克隆仓库后使用任意本地 HTTP 服务即可离线开启完整双语阅读与代码工作台：
-
-```bash
-git clone https://github.com/xiongxuechun/ai-agent-book.git
-cd ai-agent-book
-python3 -m http.server 8000 --directory site
-```
-
-启动后在浏览器访问 `http://localhost:8000` 即可。
 
 ---
 
 ## 参考与致谢
 
-- **原书**：*An Illustrated Guide to AI Agents: Concepts and Code for Building Agents with LLMs, Tools, and Memory*，作者 **Maarten Grootendorst** & **Jay Alammar**（O'Reilly Media）。
-- **延伸阅读**：Maarten Grootendorst，[*A Visual Guide to Agent Harnesses*](https://newsletter.maartengrootendorst.com/)（Exploring Language Models）。
-- **官方配套代码库**：[HandsOnLLM/An-Illustrated-Guide-To-AI-Agents](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)（MIT License）。
-- 本仓库仅供个人技术学习与交流参考，如本书对你有帮助，欢迎支持购买原版正版图书。
+- 本项目的章节脉络、原理解析图与基础代码结构参考自 O'Reilly 图书 ***An Illustrated Guide to AI Agents***（作者：**Maarten Grootendorst** & **Jay Alammar**）及其开源配套仓库（MIT License），并结合 Maarten Grootendorst 的延伸长文 [*A Visual Guide to Agent Harnesses*](https://newsletter.maartengrootendorst.com/) 进行了系统梳理、中文架构图重绘、在线阅读器重构以及 `TinyAgent` 全量中文注释改写。
+- 本仓库仅供个人技术研究与工程交流参考；若内容对你有帮助，推荐阅读并支持原著正版图书。

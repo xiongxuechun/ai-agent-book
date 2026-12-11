@@ -1075,7 +1075,7 @@ LLM 收到执行结果后（10），既可以选择继续调用其他工具，�
 
 当然，前提是底层 LLM 本身具备工具调用能力。发起工具执行请求时，通信报文需遵循 MCP 基于 [JSON-RPC 2.0 规范](https://jsonrpc.org/specification)定义的类 JSON 消息结构；MCP Client 则充当模型与协议层之间的中间层，负责报文的封装、收发与转换。
 
-本书配套的 [GitHub 代码仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/)还提供了一份扩展 Notebook，逐步演示如何为 `TinyAgent` 接入 MCP 支持。
+本书配套的 [GitHub 代码仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)还提供了一份扩展 Notebook，逐步演示如何为 `TinyAgent` 接入 MCP 支持。
 
 ## Skills
 
@@ -1139,7 +1139,7 @@ meeting_notes/
 | 2 | *SKILL.md* 主体指令（Markdown） | 激活时加载 | 少于 5,000 |
 | 3 | 绑定资源文件（Markdown、脚本、数据等） | 按需加载 | 按需而定 |
 
-本书配套的 [GitHub 代码仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)还提供了一份扩展 Notebook，演示如何为 `TinyAgent` 接入 Skills 机制。
+本书配套的 [GitHub 代码仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)还提供了一份扩展 Notebook，演示如何为 `TinyAgent` 接入 Skills 机制。
 
 ## 本章小结
 
@@ -1176,7 +1176,7 @@ meeting_notes/
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch5.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch5.py)）
+#### `ch5.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch5.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch5.py)）
 
 ```python
 import inspect
@@ -1599,7 +1599,7 @@ done_tool_annotated = CodeAnnotator(
 )
 ```
 
-#### `ch5_mcp.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch5_mcp.py)）
+#### `ch5_mcp.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch5_mcp.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch5_mcp.py)）
 
 ```python
 from illustrated_agents.mcp import MCPTools
@@ -1647,7 +1647,7 @@ the MCP Server. The execution is done with `session.call_tool` which again is a 
 )
 ```
 
-#### `ch5_mcp_server.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch5_mcp_server.py)）
+#### `ch5_mcp_server.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch5_mcp_server.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch5_mcp_server.py)）
 
 ```python
 import urllib.request
@@ -1682,7 +1682,7 @@ if __name__ == "__main__":
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter05.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05.ipynb)）
+#### `chapter05.ipynb`（[查看中文注释 Notebook](../code/chapter05/chapter05.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter05/chapter05.ipynb)）
 
 #### 第 5 章 · 工具
 
@@ -1694,7 +1694,7 @@ if __name__ == "__main__":
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
@@ -2220,7 +2220,7 @@ from illustrated_agents.chapters.ch5 import what_we_built; what_we_built
 
 下一章将引入把单步工具调用升级为自主 Agent 的核心控制结构——**`for` 循环**（具体而言，即 ReAct 推理与行动协同循环）。
 
-#### `chapter05_mcp.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_mcp.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_mcp.ipynb)）
+#### `chapter05_mcp.ipynb`（[查看中文注释 Notebook](../code/chapter05/chapter05_mcp.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter05/chapter05_mcp.ipynb)）
 
 #### 第 5 章 · MCP
 
@@ -2232,7 +2232,7 @@ from illustrated_agents.chapters.ch5 import what_we_built; what_we_built
 
 ```python
 # %%capture
-# !pip install illustrated-agents[mcp]
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"[mcp]
 ```
 
 ---
@@ -2497,7 +2497,7 @@ from illustrated_agents.chapters.ch5_mcp import what_we_built; what_we_built
 
 下一章将引入把单步工具调用升级为自主 Agent 的核心控制结构——**`for` 循环**（具体而言，即 ReAct 推理与行动协同循环）。
 
-#### `chapter05_native_tool_calling.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_native_tool_calling.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_native_tool_calling.ipynb)）
+#### `chapter05_native_tool_calling.ipynb`（[查看中文注释 Notebook](../code/chapter05/chapter05_native_tool_calling.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter05/chapter05_native_tool_calling.ipynb)）
 
 #### 第 5 章 · 工具
 
@@ -2509,7 +2509,7 @@ from illustrated_agents.chapters.ch5_mcp import what_we_built; what_we_built
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
@@ -2949,7 +2949,7 @@ from illustrated_agents.chapters.ch5 import what_we_built_native; what_we_built_
 
 下一章将引入把单步工具调用升级为自主 Agent 的核心控制结构——**`for` 循环**（具体而言，即 ReAct 推理与行动协同循环）。
 
-#### `chapter05_skills.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_skills.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter05/chapter05_skills.ipynb)）
+#### `chapter05_skills.ipynb`（[查看中文注释 Notebook](../code/chapter05/chapter05_skills.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter05/chapter05_skills.ipynb)）
 
 #### 第 5 章 · Skills
 
@@ -2961,7 +2961,7 @@ from illustrated_agents.chapters.ch5 import what_we_built_native; what_we_built_
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

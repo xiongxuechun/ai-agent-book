@@ -837,7 +837,7 @@ R-Zero 对“无需标注数据、让推理型 LLM 自主演化”这一思路�
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch6.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch6.py)）
+#### `ch6.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch6.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch6.py)）
 
 ```python
 import re
@@ -1182,7 +1182,7 @@ tinyagent_action_annotated = CodeAnnotator(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter06.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter06/chapter06.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter06/chapter06.ipynb)）
+#### `chapter06.ipynb`（[查看中文注释 Notebook](../code/chapter06/chapter06.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter06/chapter06.ipynb)）
 
 #### 第 6 章 · 规划
 
@@ -1194,7 +1194,7 @@ tinyagent_action_annotated = CodeAnnotator(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
@@ -1527,7 +1527,7 @@ from illustrated_agents.chapters.ch6 import what_we_built; what_we_built
 
 请继续打开 `chapter06_native_react.ipynb`，演示如何基于模型的原生工具调用与原生推理能力重构上述 ReAct 循环。
 
-#### `chapter06_native_react.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter06/chapter06_native_react.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter06/chapter06_native_react.ipynb)）
+#### `chapter06_native_react.ipynb`（[查看中文注释 Notebook](../code/chapter06/chapter06_native_react.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter06/chapter06_native_react.ipynb)）
 
 #### 第 6 章 · 原生 ReAct
 
@@ -1539,7 +1539,7 @@ from illustrated_agents.chapters.ch6 import what_we_built; what_we_built
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "illustrated-agents"
+version = "0.1.1"
+description = "《图解 AI Agent》中文注释版配套教学框架 TinyAgent 与实战代码"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+terminal = ["rich>=13.7.0"]
+mcp = ["mcp>=1.2.0", "nest_asyncio>=1.6.0"]
+jupyter = [
+    "jupyterlab>=4.1.0",
+    "ipywidgets>=8.1.0",
+    "pygments>=2.17.0",
+    "rich>=13.7.0",
+    "openai>=1.50.0",
+    "mcp>=1.2.0",
+]
+all = ["illustrated-agents[jupyter,terminal,mcp]"]
+
+[project.urls]
+Homepage = "https://xiongxuechun.github.io/ai-agent-book/"
+Repository = "https://github.com/xiongxuechun/ai-agent-book/tree/main/code"
+
+[project.scripts]
+tinyagent = "illustrated_agents.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

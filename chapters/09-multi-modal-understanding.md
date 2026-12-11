@@ -710,7 +710,7 @@ agent.run(
 
 ### `TinyAgent` 模块化源码（`illustrated_agents`）
 
-#### `ch9.py`（[查看源码文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/src/illustrated_agents/chapters/ch9.py)）
+#### `ch9.py`（[查看中文注释源码](../code/src/illustrated_agents/chapters/ch9.py) | [GitHub 源码](https://github.com/xiongxuechun/ai-agent-book/blob/main/code/src/illustrated_agents/chapters/ch9.py)）
 
 ```python
 from illustrated_agents.chapters import ch4, ch6
@@ -849,7 +849,7 @@ what_we_built = ChapterOverview(
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter09.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter09/chapter09.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter09/chapter09.ipynb)）
+#### `chapter09.ipynb`（[查看中文注释 Notebook](../code/chapter09/chapter09.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter09/chapter09.ipynb)）
 
 #### 第 9 章 · 多模态理解
 
@@ -861,7 +861,7 @@ what_we_built = ChapterOverview(
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---

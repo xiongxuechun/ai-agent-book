@@ -34,7 +34,7 @@ AI Agent 需要依靠推理来制定计划、决定采取哪些行动，并反�
 
 > **[!NOTE] 注**
 >
-> 本章涉及的许多术语在日常技术文献中通常以缩写形式出现。为避免混淆，我们在本章首次提及时均给出了完整名称，并在括号中附上缩写。同时，我们还在[本书代码仓库](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents)中整理了一份核心术语与缩写词表供参考。
+> 本章涉及的许多术语在日常技术文献中通常以缩写形式出现。为避免混淆，我们在本章首次提及时均给出了完整名称，并在括号中附上缩写。同时，我们还在[本书代码仓库](https://github.com/xiongxuechun/ai-agent-book/tree/main/code)中整理了一份核心术语与缩写词表供参考。
 
 ## 从训练时计算到测试时计算的范式转移
 
@@ -901,7 +901,7 @@ Llava-Chain-of-Thought 进一步探索了如何通过 SFT 引导视觉语言模�
 
 ### 配套 Jupyter Notebooks
 
-#### `chapter03.ipynb`（[查看 Notebook 原文件](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter03/chapter03.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents/blob/main/chapter03/chapter03.ipynb)）
+#### `chapter03.ipynb`（[查看中文注释 Notebook](../code/chapter03/chapter03.ipynb) | [在 Colab 中运行](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter03/chapter03.ipynb)）
 
 #### 第 3 章 · 推理型 LLM
 
@@ -913,7 +913,7 @@ Llava-Chain-of-Thought 进一步探索了如何通过 SFT 引导视觉语言模�
 
 ```python
 # %%capture
-# !pip install illustrated-agents
+# !pip install "git+https://github.com/xiongxuechun/ai-agent-book.git#subdirectory=code"
 ```
 
 ---
