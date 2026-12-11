@@ -1,5 +1,5 @@
 """
-`tinyagent` 命令行交互入口（对应第 10 章终端代码 Agent）。
+`tinyagent` 命令行交互入口（对应第 10 章终端编程 Agent）。
 
 将 `LLM`（开启原生思考）、`MultimodalMemory`、`create_native_code_tools`（带人在回路审批）与 `NativeReAct`
 组装为本地终端编程助手，支持 `/help`、`/memory`、`/clear`、`/tools` 等交互管理指令。

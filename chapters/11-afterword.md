@@ -1,4 +1,4 @@
-> [← 第 10 章 代码 Agent 与代码大模型](./10-code-agents-and-code-llms.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) · [术语表](../glossary.md)
+> [← 第 10 章 编程 Agent 与代码大模型](./10-code-agents-and-code-llms.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) · [术语表](../glossary.md)
 
 # 后记
 
@@ -16,4 +16,4 @@
 
 ---
 
-> [← 第 10 章 代码 Agent 与代码大模型](./10-code-agents-and-code-llms.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) · [术语表](../glossary.md)
+> [← 第 10 章 编程 Agent 与代码大模型](./10-code-agents-and-code-llms.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#11-afterword) · [术语表](../glossary.md)

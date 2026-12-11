@@ -18,7 +18,7 @@ class Response:
     """大模型单次调用的结构化响应载体。"""
 
     content: str = ""
-    reasoning: str | None = None      # 推理型大模型的内部思考链（CoT / reasoning_content）
+    reasoning: str | None = None      # 推理大模型的内部思考链（CoT / reasoning_content）
     tool_call: dict | None = None     # 解析出的单步工具调用请求
     metadata: dict | None = None      # 模型名与输入/输出 Token 计量元数据
 

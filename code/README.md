@@ -29,7 +29,7 @@ code/
 
 ## 二、快速运行指南
 
-### 1. 本地安装与启动终端代码 Agent
+### 1. 本地安装与启动终端编程 Agent
 
 ```bash
 # 在仓库根目录以可编辑模式安装（含终端高亮与 MCP 扩展）
@@ -38,7 +38,7 @@ pip install -e "./code[terminal,mcp]"
 # 先在本地通过 Ollama 拉取支持原生推理与原生工具调用的模型（如 Gemma 4 E4B），或接入任意 OpenAI 兼容服务
 ollama pull gemma4:e4b
 
-# 启动第 10 章完整形态的本地交互式终端代码 Agent
+# 启动第 10 章完整形态的本地交互式终端编程 Agent
 tinyagent --model gemma4:e4b --api_base http://localhost:11434/v1
 ```
 
@@ -61,7 +61,7 @@ tinyagent --model google/gemma-4-31b-it --api_base https://openrouter.ai/api/v1 
 | **第 7 章** | [`chapter07/chapter07.ipynb`](./chapter07/chapter07.ipynb) | 构建 `Evaluator`：精确匹配、程序化校验与 `LLM-as-a-Judge` 自动评测 | [Colab ↗](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter07/chapter07.ipynb) |
 | **第 8 章** | [`chapter08/chapter08.ipynb`](./chapter08/chapter08.ipynb) | Agent-as-Tool 模式：编排器 Agent 调度数学与日期专职 Subagent | [Colab ↗](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter08/chapter08.ipynb) |
 | **第 9 章** | [`chapter09/chapter09.ipynb`](./chapter09/chapter09.ipynb) | 多模态图像 Base64 编码与视觉感知 `TinyAgent` | [Colab ↗](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter09/chapter09.ipynb) |
-| **第 10 章** | [`chapter10/chapter10.ipynb`](./chapter10/chapter10.ipynb) | 工作区文件读写检索、代码执行工具、人在回路审批与终端代码 Agent | [Colab ↗](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter10/chapter10.ipynb) |
+| **第 10 章** | [`chapter10/chapter10.ipynb`](./chapter10/chapter10.ipynb) | 工作区文件读写检索、代码执行工具、人在回路审批与终端编程 Agent | [Colab ↗](https://colab.research.google.com/github/xiongxuechun/ai-agent-book/blob/main/code/chapter10/chapter10.ipynb) |
 
 ---
 

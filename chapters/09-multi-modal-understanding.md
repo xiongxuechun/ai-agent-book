@@ -1,4 +1,4 @@
-> [← 第 8 章 多 Agent 系统](./08-multi-agent-systems.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) · [术语表](../glossary.md) · [第 10 章 代码 Agent 与代码大模型 →](./10-code-agents-and-code-llms.md)
+> [← 第 8 章 多 Agent 系统](./08-multi-agent-systems.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) · [术语表](../glossary.md) · [第 10 章 编程 Agent 与代码大模型 →](./10-code-agents-and-code-llms.md)
 
 # 第 9 章 多模态理解
 
@@ -223,7 +223,7 @@ CLIP 在视觉领域大获成功后，这一范式很快被推广至其他模态
 
 ***图 9-23.** 视频至少包含三个需要处理的维度，具体还取决于是否将音频、字幕等其他要素纳入其中*
 
-换言之，视频编码的核心难点在于*时间*维度建模：如何有效刻画连续图像帧之间的时序演化？
+也就是说，视频编码的核心难点在于*时间*维度建模：如何有效刻画连续图像帧之间的时序演化？
 
 最朴素的做法是直接复用 ViT 或类 CLIP 模型：从视频中采样若干图像帧，逐帧提取嵌入向量后对所有帧向量取均值（图 9-24）。
 
@@ -679,7 +679,7 @@ agent.run(
 
 接着，我们探讨了如何将这些多模态编码技术接入预训练 LLM：投影式连接器利用 MLP 将编码器的输出直接投影给 LLM；查询式连接器结合 Transformer 模型与 MLP 对编码器输出做深度提炼与压缩；融合式连接器则在预训练 LLM 内部新增可训练的交叉注意力块来实现深层交互。
 
-在下一章（也是全书最后一章）中，我们将探讨如何构建一类备受瞩目的专用 Agent——代码 Agent。
+在下一章（也是全书最后一章）中，我们将探讨如何构建一类备受瞩目的专用 Agent——编程 Agent。
 
 [^1]: Dosovitskiy, Alexey. 2020. “An Image Is Worth 16x16 Words: Transformers for Image Recognition at Scale,” *arXiv*, 2010.11929.
 [^2]: Radford, Alec et al. 2021. “Learning Transferable Visual Models from Natural Language Supervision,” *Proceedings of the 38th International Conference on Machine Learning*, 139.
@@ -1097,8 +1097,8 @@ from illustrated_agents.chapters.ch9 import what_we_built; what_we_built
 
 #### 下一步展望
 
-下一章将探讨如何把通用的 `TinyAgent` 演进为专用的 `CodingAgent`（代码 Agent），深入剖析向 Agent 开放更高宿主环境访问权限的工程机制及其核心安全边界。
+下一章将探讨如何把通用的 `TinyAgent` 演进为专用的 `CodingAgent`（编程 Agent），深入剖析向 Agent 开放更高宿主环境访问权限的工程机制及其核心安全边界。
 
 ---
 
-> [← 第 8 章 多 Agent 系统](./08-multi-agent-systems.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) · [术语表](../glossary.md) · [第 10 章 代码 Agent 与代码大模型 →](./10-code-agents-and-code-llms.md)
+> [← 第 8 章 多 Agent 系统](./08-multi-agent-systems.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#09-multi-modal-understanding) · [术语表](../glossary.md) · [第 10 章 编程 Agent 与代码大模型 →](./10-code-agents-and-code-llms.md)

@@ -1,4 +1,4 @@
-> [← 第 1 章 引言](./01-introduction.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) · [术语表](../glossary.md) · [第 3 章 推理型大语言模型 →](./03-reasoning-llms.md)
+> [← 第 1 章 引言](./01-introduction.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) · [术语表](../glossary.md) · [第 3 章 推理大模型 →](./03-reasoning-llms.md)
 
 # 第 2 章 大语言模型
 
@@ -516,7 +516,7 @@ RLHF 的训练目标是更新模型参数，提高生成类似优选回复的概
 
 本书后续多个章节还将深入探讨 RLVR 以及各类验证器的具体实现。
 
-#### 群组相对策略优化（GRPO）强化学习算法
+#### 组相对策略优化（GRPO）强化学习算法
 
 为便于直观理解 RLVR 的机制，不妨以训练模型求解数学题为例：假设已有一批数学题及每道题的标准答案，目标是训练模型算出正确结果，并按固定格式输出（例如某题答案为 42 时，输出 `<answer>42</answer>`）。
 
@@ -528,7 +528,7 @@ RLHF 的训练目标是更新模型参数，提高生成类似优选回复的概
 
 该示例设置了两项奖励：一是格式奖励，输出符合规范格式记 0.3 分，否则记 0 分；二是准确率奖励，最终结果与标准答案一致记 0.7 分，否则记 0 分。第 3 章将会介绍，作为首批开放权重（Open-Weight）推理模型之一，DeepSeek-R1 正是采用这一方法训练而成的。
 
-除奖励设计外，群组相对策略优化（GRPO）算法还有一项核心机制：它不会只对单条回复打分，而是在每个训练步借助适当的温度参数，针对同一 Prompt 采样出一组多样化的候选回复，再在组内计算相对奖励，重点强化得分高于同组其他候选的回复。算法名称中的“群组”（Group）指的正是这种组内对比机制。
+除奖励设计外，组相对策略优化（GRPO）算法还有一项核心机制：它不会只对单条回复打分，而是在每个训练步借助适当的温度参数，针对同一 Prompt 采样出一组多样化的候选回复，再在组内计算相对奖励，重点强化得分高于同组其他候选的回复。算法名称中的“群组”（Group）指的正是这种组内对比机制。
 
 图 2-13 以群组大小为 5 为例展示了这一直觉：让模型针对同一问题生成 5 个回答，分别为每个回答赋予奖励分值，再利用这组分数更新模型。
 
@@ -857,7 +857,7 @@ MoE 最核心的优势在于降低计算开销。虽然引入 MoE 并不会缩�
 
 最后介绍了 MoE 架构：它以路由器加一组小型专家网络取代单一的稠密前馈层，使模型的总参数量与单步激活参数量得以相差一个数量级——这正是生产部署选型时必须考量的关键差异。
 
-下一章将转向推理型 LLM：这类模型在输出最终答案前会先展开长思维链推理，由此重塑了 Agent 的能力上限。
+下一章将转向推理大模型：这类模型在输出最终答案前会先展开长思维链推理，由此重塑了 Agent 的能力上限。
 
 [^1]: Dao, Tri et al. 2022. “FlashAttention: Fast and Memory-efficient Exact Attention with IO-Awareness,” *NIPS’22: Proceedings of the 36th International Conference on Neural Information Processing Systems,*1189: 16344-16359.
 [^2]: Shao, Zhihong et al. 2024. “DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model.” *arXiv*, 2405.04434.
@@ -1594,4 +1594,4 @@ from illustrated_agents.chapters.ch2 import what_we_built; what_we_built
 
 ---
 
-> [← 第 1 章 引言](./01-introduction.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) · [术语表](../glossary.md) · [第 3 章 推理型大语言模型 →](./03-reasoning-llms.md)
+> [← 第 1 章 引言](./01-introduction.md) · [全书总目录](../README.md) · [章节索引](./README.md) · [在线双语交互精读 ↗](https://xiongxuechun.github.io/ai-agent-book/#02-large-language-models) · [术语表](../glossary.md) · [第 3 章 推理大模型 →](./03-reasoning-llms.md)

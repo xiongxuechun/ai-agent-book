@@ -3,7 +3,7 @@
 
 包含两类工具集：
 1. 基础演示工具：天气查询、四则运算与日期计算（第 5 章工具调用与第 8 章多 Agent 专家分工演示）。
-2. 代码 Agent 工作区工具集（`_build_code_tools` / `create_native_code_tools`，第 10 章）：
+2. 编程 Agent 工作区工具集（`_build_code_tools` / `create_native_code_tools`，第 10 章）：
    - 通过 `_safe_path` 强制校验所有读写路径不得越出指定 `workspace` 根目录（防御 `../` 路径穿越）；
    - 提供文件读取、按行区间精读、目录列举、Glob 查找、文本检索、文件写入与带 30 秒超时限制的 Python 子进程执行；
    - 默认对 `write_file` 与 `execute_python` 启用 `requires_approval` 人在回路审批保护。
@@ -57,7 +57,7 @@ def days_between(a: str, b: str) -> int:
     return (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
 
 
-# --- 代码 Agent 工作区工具集（限定在 workspace 目录边界内运行） ---
+# --- 编程 Agent 工作区工具集（限定在 workspace 目录边界内运行） ---
 
 
 def _build_code_tools(workspace: str = ".") -> dict:

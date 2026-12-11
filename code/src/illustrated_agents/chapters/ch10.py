@@ -1,5 +1,5 @@
 """
-第 10 章快照：代码 Agent 完整形态 —— 集成工作区路径安全沙箱、高危写/执行操作的人在回路（HITL）审批，以及终端可视化交互界面。
+第 10 章快照：编程 Agent 完整形态，集成工作区路径安全沙箱、高风险写文件与执行操作的人在回路（HITL）审批，以及终端可视化交互界面。
 """
 
 import subprocess
@@ -247,7 +247,7 @@ what_we_built = ChapterOverview(
         ("memory.py", None, ""),
         ("planning.py", None, ""),
         ("skills.py", None, ""),
-        ("toolbox.py", "updated", "新增面向代码 Agent 的工具。"),
+        ("toolbox.py", "updated", "新增面向编程 Agent 的工具。"),
         ("tools.py", None, ""),
         ("trajectory.py", None, ""),
     ]
